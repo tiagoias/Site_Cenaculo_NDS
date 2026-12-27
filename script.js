@@ -30,3 +30,43 @@ document.querySelectorAll('script[type="text/plain"]').forEach((bloco, i) => {
 const topo = document.getElementById('topo');
 addEventListener('scroll', () => topo.classList.toggle('visivel', scrollY > 200));
 topo.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+const dia = document.getElementById('dia');
+if (dia) {
+  const mostrar = () => document.querySelectorAll('.horario')
+    .forEach(t => t.hidden = t.id !== dia.value);
+  dia.addEventListener('change', mostrar);
+  mostrar();
+}
+
+//PROXIMO
+(async () => {
+  const html = await (await fetch('horario.html', {cache: 'no-cache'})).text();
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+
+  const eventos = [...doc.querySelectorAll('.horario')].flatMap(tabela =>
+    [...tabela.querySelectorAll('tr')].filter(tr => tr.querySelector('td')).map(tr => {
+      const [hora, nome] = [...tr.cells].map(td => td.textContent.trim());
+      return {nome, hora, quando: new Date(`${tabela.dataset.data}T${hora.padStart(5, '0')}`)};
+    })
+  ).sort((a, b) => a.quando - b.quando);
+
+  const escrever = (id, texto) => document.getElementById(id).textContent = texto;
+
+  function atualizar() {
+    const agora = new Date();
+    const prox = eventos.find(e => e.quando > agora);
+    document.getElementById('proximo').hidden = !prox;
+    if (!prox) return;
+
+    const min = Math.ceil((prox.quando - agora) / 60000);
+    const d = Math.floor(min / 1440), h = Math.floor(min % 1440 / 60), m = min % 60;
+
+    escrever('prox-nome', prox.nome);
+    escrever('prox-hora', `${prox.quando.toLocaleDateString('pt-PT', {weekday: 'long'})}, ${prox.hora}`);
+    escrever('prox-falta', `Faltam ${d ? d + 'd ' : ''}${h ? h + 'h ' : ''}${m}min`);
+  }
+
+  atualizar();
+  setInterval(atualizar, 1000);
+})();

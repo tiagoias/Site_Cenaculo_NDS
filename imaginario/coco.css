@@ -1,0 +1,13 @@
+.petala{position:fixed;top:-2rem;left:0;width:.55rem;height:.8rem;border-radius:50% 0;
+  background:#ff9f1c;opacity:.70;pointer-events:none;animation:cair linear infinite}
+@keyframes cair{to{transform:translate(3rem,110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.petala{display:none}}
+
+#botao-festa{position:absolute;transform:translateY(-50%);position:fixed;top:calc(.8rem + env(safe-area-inset-top));right:.8rem;z-index:10;
+  width:2.5rem;height:2.5rem;padding:0;border:2px solid var(--linha);border-radius:.75rem;
+  background:var(--fundo);font-size:1.1rem;cursor:pointer}
+@media(max-width:767px){
+  #botao-festa{right:calc(10vw - 1.25rem)}
+}
+.sem-festa .petala{display:none}
+.sem-festa #botao-festa{opacity:.4;filter:grayscale(1)}
