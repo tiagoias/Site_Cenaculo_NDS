@@ -121,9 +121,31 @@ footer{border-top:1px solid var(--linha);margin-top:auto;padding-top:2rem;text-a
 #indice a::after{content:"›";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--linha)}
 #indice a:hover,
 #indice a:focus-visible{background:var(--linha);color:var(--fundo)}
+#indice a:hover::after,
 #indice a:focus-visible::after{color:var(--fundo)}
 
 /*SCROLL SUAVE ATE A MUSICA*/
 html{scroll-behavior:smooth}
 section{scroll-margin-top:1rem}
 
+/*FOTOS EP*/
+.dep{text-align:center;color:var(--linha);font-size:1.6rem;margin:2rem 0 1rem}
+.equipa{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem 1rem;
+  max-width:40rem;margin:0 auto}
+.equipa figure{position:relative;width:min(19.5rem,100%);margin:0;padding-bottom:2rem;
+  transition:transform .3s}
+.equipa img{display:block;width:100%;height:auto;border-radius:1rem}
+.equipa figcaption{position:absolute;left:10%;right:10%;bottom:0;padding:.7rem;
+  display:flex;flex-direction:column;border-radius:1rem;background:#fff;color:#111;
+  text-align:center;box-shadow:0 4px 12px rgb(0 0 0/.25)}
+.equipa figcaption strong{font-size:1.1rem}
+.equipa figcaption span{font-size:.85rem;color:#666}
+.equipa figure:hover,
+.equipa figure:focus{transform:scale(1.04)}
+
+/*COMPUTADOR: 3 NUMA LINHA, 4 EM 2+2*/
+@media(min-width:768px){
+  body:has(.equipa){max-width:72rem}
+  .equipa:has(figure:nth-child(3):last-child){flex-wrap:nowrap;max-width:60rem}
+  .equipa:has(figure:nth-child(3):last-child) figure{flex:1;min-width:0;width:auto}
+}

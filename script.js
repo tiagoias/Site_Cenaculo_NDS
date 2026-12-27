@@ -40,7 +40,7 @@ if (dia) {
 }
 
 //PROXIMO
-(async () => {
+if (document.getElementById('proximo')) (async () => {
   const html = await (await fetch('horario.html', {cache: 'no-cache'})).text();
   const doc = new DOMParser().parseFromString(html, 'text/html');
 

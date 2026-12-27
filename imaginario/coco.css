@@ -3,7 +3,7 @@
 @keyframes cair{to{transform:translate(3rem,110vh) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.petala{display:none}}
 
-#botao-festa{position:absolute;transform:translateY(-50%);position:fixed;top:calc(.8rem + env(safe-area-inset-top));right:.8rem;z-index:10;
+#botao-festa{position:absolute;transform:translateY(-50%);right:.8rem;z-index:10;right:.8rem;z-index:10;
   width:2.5rem;height:2.5rem;padding:0;border:2px solid var(--linha);border-radius:.75rem;
   background:var(--fundo);font-size:1.1rem;cursor:pointer}
 @media(max-width:767px){
