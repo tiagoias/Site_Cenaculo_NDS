@@ -1,0 +1,63 @@
+:root{color-scheme:light dark;--fundo:#f7f3f2;--texto:#271818;--acorde:#8a5a00;--linha:#a32f35}
+@media(prefers-color-scheme:dark){:root{--fundo:#1b1112;--texto:#f1e6e6;--acorde:#f2c261;--linha:#e8827f}}
+body{background:var(--fundo);color:var(--texto);font:16px/1.5 system-ui,sans-serif;max-width:42rem;margin:auto;padding:1.5rem}
+h1,h2{font-family:Georgia,serif}
+h1{border-bottom:4px solid var(--linha);padding-bottom:.3rem}
+a{color:var(--linha);text-decoration: none;}
+section{margin-top:3rem}
+ul{text-decoration: none}
+
+pre{font:15px/1.6 ui-monospace,Consolas,monospace;overflow-x:auto}
+.acordes{color:var(--acorde);font-weight:700}
+
+/*SUB TITULO*/
+h1::after{content:"XVII Cenáculo Douro Sul";display:block;
+  font:400 1rem/1.4 system-ui,sans-serif;color:var(--texto);margin-top:.10rem}
+
+/*BARRA DE NAVEGAÇÃO*/
+.navbar{position:fixed;z-index:10;display:flex;gap:.25rem;padding:.5rem;
+  background:color-mix(in srgb,var(--fundo) 60%,transparent);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.navbar a{color:var(--linha);text-decoration:none;font-weight:600;padding:.6rem .4rem;border-radius:.5rem}
+.navbar a:hover,
+.navbar a:focus-visible{background:var(--linha);color:var(--fundo)}
+/* Telemóvel: fundo do ecrã */
+.navbar{left:0;right:0;bottom:0;justify-content:space-around;align-items:center;text-align:center;
+  font-size:.75rem;border-top:3px solid var(--linha);
+  padding-bottom:calc(.5rem + env(safe-area-inset-bottom))}
+body{padding-bottom:6rem}
+/* Computador: lateral esquerda */
+@media(min-width:768px){
+  .navbar{top:0;right:auto;width:11rem;box-sizing:border-box;flex-direction:column;justify-content:center;align-items:stretch;
+    text-align:left;font-size:1rem;border-top:0;border-right:3px solid var(--linha)}
+  .navbar a{padding:.6rem .8rem}
+  body{padding-bottom:1.5rem;padding-left:13rem}
+}
+
+.navbar a{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.2}
+.icone{display:flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;font-size:1.4rem;margin-bottom:.25rem}
+.icone img{width:100%;height:100%;object-fit:contain}
+/* Ícones da cor do fundo no hover */
+.navbar a:hover img,
+.navbar a:focus-visible img{filter:brightness(0) invert(1)}
+@media(prefers-color-scheme:dark){
+  .navbar a:hover img,
+  .navbar a:focus-visible img{filter:brightness(0)}
+  .navbar a:hover img.logo,
+  .navbar a:focus-visible img.logo{filter:none}
+}
+
+/*ESCONDE BARRAS DE SCROL HORIZONTAL*/
+pre{scrollbar-width:none}
+pre::-webkit-scrollbar{display:none}
+
+/*BOTAO DE VOLTAR AO TOPO*/
+#topo{position:fixed;right:1rem;bottom:calc(6.5rem + env(safe-area-inset-bottom));z-index:11;
+  width:2rem;height:2rem;border:0;border-radius:15%;background:var(--linha);color:var(--fundo);
+  cursor:pointer;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+#topo.visivel{opacity:1;visibility:visible}
+@media(min-width:768px){#topo{bottom:1rem}}
+
+/*FOOTER*/
+footer{position:absolute; bottom:1rem; justify-self:center; color: var(--linha);font-size: 0.8rem;
+a {text-decoration: none}}
