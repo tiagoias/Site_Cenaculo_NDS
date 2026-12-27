@@ -54,10 +54,34 @@ pre::-webkit-scrollbar{display:none}
 /*BOTAO DE VOLTAR AO TOPO*/
 #topo{position:fixed;right:1rem;bottom:calc(6.5rem + env(safe-area-inset-bottom));z-index:11;
   width:2rem;height:2rem;border:0;border-radius:15%;background:var(--linha);color:var(--fundo);
-  cursor:pointer;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
-#topo.visivel{opacity:1;visibility:visible}
+  cursor:pointer;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;
+  display:flex;align-items:center;justify-content:center;padding:0}
+#topo img{width:1.25rem;height:1.25rem;object-fit:contain}
+  #topo.visivel{opacity:1;visibility:visible}
 @media(min-width:768px){#topo{bottom:1rem}}
 
+/*TELEMOVEL: BOTAO ALINHADO COM O INSTAGRAM*/
+@media(max-width:767px){
+  .navbar{gap:0}
+  .navbar a{flex:1;min-width:0;padding-left:0;padding-right:0}
+  #topo{right:calc(10vw - .6rem)}
+}
+
 /*FOOTER*/
-footer{position:absolute; bottom:1rem; justify-self:center; color: var(--linha);font-size: 0.8rem;
-a {text-decoration: none}}
+body:has(footer){display:flex;flex-direction:column;min-height:100dvh;box-sizing:border-box}
+footer{border-top:1px solid var(--linha);margin-top:auto;padding-top:2rem;text-align:center;color:var(--linha);font-size:.8rem}
+@media(max-width:767px){body:has(footer){padding-bottom:calc(7rem + env(safe-area-inset-bottom))}}
+
+
+/*BOTAO*/
+#botao{display:inline-block;padding:.8rem 1.2rem;border-radius:.75rem;
+  background:var(--linha);color:var(--fundo);font-weight:600}
+#botao:hover,
+#botao:focus-visible{filter:brightness(1.15)}
+
+/*centar cenas*/
+.centro{text-align:center;margin:1.5rem 0}
+
+/*CAIXA DO LOGO*/
+.logo-caixa{display:block;width:100%;aspect-ratio:1;object-fit:contain;
+  box-sizing:border-box;padding:1.5rem;background:#fff;border-radius:1rem}
