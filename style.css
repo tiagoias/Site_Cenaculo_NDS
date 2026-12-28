@@ -150,6 +150,14 @@ section{scroll-margin-top:1rem}
   .equipa:has(figure:nth-child(3):last-child) figure{flex:1;min-width:0;width:auto}
 }
 
+/*POP UP*/
+.abrir{font:inherit;font-weight:600;cursor:pointer;padding:.8rem 1.2rem;border:0;
+  border-radius:.75rem;background:var(--linha);color:var(--fundo)}
+#popup{width:min(24rem,90vw);box-sizing:border-box;padding:0;border:2px solid var(--linha);
+  border-radius:1rem;background:var(--fundo);color:var(--texto);text-align:center}
+#popup > div{padding:1.5rem}
+#popup::backdrop{background:rgb(0 0 0/.6);backdrop-filter:blur(3px)}
+
 /*CORRECOES DE TEMA*/
 .equipa figcaption{background:var(--fundo);color:var(--texto);border:1px solid var(--linha)}
 .equipa figcaption span{color:inherit;opacity:.75}

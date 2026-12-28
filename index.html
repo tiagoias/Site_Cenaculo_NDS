@@ -23,7 +23,21 @@
     <span id="prox-hora"></span>
     <span id="prox-falta"></span>
 </div>   
-        
+
+
+<div class="centro">
+    <button class="abrir" onclick="document.getElementById('popup').showModal()">Regras de Fórum</button>
+</div>
+
+<dialog id="popup" onclick="if (event.target === this) this.close()">
+    <div>
+        <h2>Regras de Fórum</h2>
+        <p>bla bla bla</p>
+        <form method="dialog"><button class="abrir">Fechar</button></form>
+    </div>
+</dialog>
+
+
 <!--BOTAO DE VOLTAR AO TOPO-->
 <button id="topo" aria-label="Voltar ao topo"><img src="icones/arrow_up.png" alt="Seta para Cima"></span></button>        
         <!-- MENU DE NAVEGAÇÃO -->
