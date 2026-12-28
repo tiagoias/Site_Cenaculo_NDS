@@ -16,18 +16,6 @@ h1::after{content:"XVII Cenáculo Douro Sul";display:block;
 /*SEM SUBTITULO NA PAGINA PRINCIPAL*/
 .home h1::after{content:none}
 
-/*CORRECOES DE TEMA*/
-.equipa figcaption{background:var(--fundo);color:var(--texto);border:1px solid var(--linha)}
-.equipa figcaption span{color:inherit;opacity:.75}
-/*LOGO MANTEM AS CORES NO HOVER*/
-.navbar a:hover img.logo,
-.navbar a:focus-visible img.logo{filter:none}
-
-@media(prefers-color-scheme:light){
-  .navbar a:not(:hover,:focus-visible) img:not(.logo){filter:brightness(.6) saturate(1.8)}
-  #topo img{filter:brightness(0) invert(1)}
-}
-
 /*BARRA DE NAVEGAÇÃO*/
 .navbar{position:fixed;z-index:10;display:flex;gap:.25rem;padding:.5rem;
   background:color-mix(in srgb,var(--fundo) 60%,transparent);
@@ -160,4 +148,16 @@ section{scroll-margin-top:1rem}
   body:has(.equipa){max-width:72rem}
   .equipa:has(figure:nth-child(3):last-child){flex-wrap:nowrap;max-width:60rem}
   .equipa:has(figure:nth-child(3):last-child) figure{flex:1;min-width:0;width:auto}
+}
+
+/*CORRECOES DE TEMA*/
+.equipa figcaption{background:var(--fundo);color:var(--texto);border:1px solid var(--linha)}
+.equipa figcaption span{color:inherit;opacity:.75}
+/*LOGO MANTEM AS CORES NO HOVER*/
+.navbar a:hover img.logo,
+.navbar a:focus-visible img.logo{filter:none}
+
+@media(prefers-color-scheme:light){
+  .navbar a:not(:hover,:focus-visible) img:not(.logo){filter:brightness(.6) saturate(1.8)}
+  #topo img{filter:brightness(0) invert(1)}
 }
