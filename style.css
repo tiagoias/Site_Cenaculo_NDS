@@ -157,6 +157,17 @@ section{scroll-margin-top:1rem}
   border-radius:1rem;background:var(--fundo);color:var(--texto);text-align:center}
 #popup > div{padding:1.5rem}
 #popup::backdrop{background:rgb(0 0 0/.6);backdrop-filter:blur(3px)}
+/*REGRAS DE FORUM*/
+#popup h2{margin:0 0 1rem;padding-bottom:.5rem;color:var(--linha);
+  border-bottom:3px solid var(--linha)}
+.regras{list-style:none;counter-reset:regra;margin:0 0 1.5rem;padding:0;
+  display:grid;gap:.6rem;text-align:left}
+.regras li{counter-increment:regra;display:flex;align-items:center;gap:.9rem;
+  padding:.6rem .9rem;border-radius:.75rem;line-height:1.3;
+  background:color-mix(in srgb,var(--linha) 10%,transparent)}
+.regras li::before{content:counter(regra);flex:none;width:2rem;text-align:center;
+  font:italic 700 2.5rem/1 Georgia,serif;color:var(--linha)}
+
 
 /*CORRECOES DE TEMA*/
 .equipa figcaption{background:var(--fundo);color:var(--texto);border:1px solid var(--linha)}
